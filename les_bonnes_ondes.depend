@@ -1,0 +1,27 @@
+# depslib dependency file v1.0
+1764191405 source:c:\users\dahir\desktop\c\prosit\les_bonnes_ondes\src\canal.cpp
+	"Canal.h"
+	"Recepteur.h"
+
+1764191388 c:\users\dahir\desktop\c\prosit\les_bonnes_ondes\include\canal.h
+	<string>
+
+1764191516 c:\users\dahir\desktop\c\prosit\les_bonnes_ondes\include\recepteur.h
+	<string>
+
+1764191537 source:c:\users\dahir\desktop\c\prosit\les_bonnes_ondes\src\recepteur.cpp
+	"Recepteur.h"
+	"Canal.h"
+
+1764155361 source:c:\users\dahir\desktop\c\prosit\les_bonnes_ondes\src\demultiplexeur.cpp
+	"Demultiplexeur.h"
+
+1764191853 c:\users\dahir\desktop\c\prosit\les_bonnes_ondes\include\demultiplexeur.h
+	"Canal.h"
+
+1764192084 source:c:\users\dahir\desktop\c\prosit\les_bonnes_ondes\src\multiplexeur .cpp
+	"Multiplexeur .h"
+
+1764191435 c:\users\dahir\desktop\c\prosit\les_bonnes_ondes\include\multiplexeur .h
+	"Canal.h"
+

@@ -1,0 +1,46 @@
++-----------------------------+       +-----------------------------+       +-------------------------------+
+|         Emetteur            |       |       Multiplexeur          |       |            Canal              |
++-----------------------------+       +-----------------------------+       +-------------------------------+
+| - id : int                  |       | - listeCanaux : vector<Canal*> |   | - id : int                     |
+| - nom : string              |       +-----------------------------+       | - buffer : queue<Message>      |
+|                             |       |                             |       | - abonnés : list<Recepteur*>   |
+| + envoyer(msg : Message,    |       | + ajouterCanal(canal : Canal*) : void | + ajouterMsg(msg : Message) : void |
+|   canalId : int) : void     |       | + envoyer(msg : Message, canalId : int) : void | + retirerMsg() : Message       |
++-----------------------------+       | + demultiplexer() : void    |       +-------------------------------+
+                                      +-----------------------------+
+                                                ^
+                                                |
+                                      +-----------------------------+
+                                      |       Demultiplexeur        |
+                                      +-----------------------------+
+                                      | + distribuer(canal : Canal) : void |
+                                      +-----------------------------+
+                                                ^
+                                                |
+                                    +-------------------------------+
+                                    |           Recepteur           |
+                                    +-------------------------------+
+                                    | - id : int                    |
+                                    | - canauxEcoutes : vector<int> |
+                                    | - handler : void(*)(Message)  |
+                                    |                               |
+                                    | + setHandler(h : void(*)(Message)) : void |
+                                    | + ecouter(canal : Canal*) : void          |
+                                    | + seDesinscrire(canal : Canal*) : void   |
+                                    | + recevoir(msg : Message) : void         |
+                                    +-------------------------------+
+
+
+Explications UML
+
+Émetteur : envoie un message vers le multiplexeur pour un canal donné.
+
+Multiplexeur : gère l’ajout ou la création d’un canal et place les messages dans le buffer correspondant.
+
+Canal : contient les messages et la liste des récepteurs abonnés.
+
+Démultiplexeur : lit le buffer du canal et appelle le callback de chaque récepteur.
+
+Récepteur : possède un pointeur de fonction (callback) qui définit comment il traite le message.
+
+Le multiplexeur/démultiplexeur ignore le contenu du traitement.
